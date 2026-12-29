@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #072216;
+  --color-forest-900: #0D3B26;
+  --color-forest-800: #114B30;
+  --color-forest-700: #166534;
+  --color-emerald-600: #15803D;
+  --color-emerald-500: #16A34A;
+  --color-agri-400: #22C55E;
+  --color-agri-300: #4ADE80;
+  --color-harvest-500: #EAB308;
+  --color-harvest-400: #FACC15;
+  --color-harvest-100: #FEF9C3;
+  --color-harvest-50: #FEFCE8;
+  --color-canvas: #F6F9F6;
+  --color-canvas-subtle: #EEF4EF;
+  --color-surface: #FFFFFF;
+  --color-ink: #132018;
+  --color-ink-muted: #4A5D52;
+  --color-ink-soft: #6C7F73;
+  --color-border-soft: #DCE6DE;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #16A34A;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pb-mobile-nav {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .pb-mobile-nav {
+    padding-bottom: 2rem;
+  }
+}
+
+.tk-card {
+  background: #FFFFFF;
+  border: 1px solid #DCE6DE;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(13, 59, 38, 0.04), 0 4px 16px -6px rgba(13, 59, 38, 0.06);
+}
+
+.tk-card-hover {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.tk-card-hover:hover {
+  border-color: #B6CCB9;
+  box-shadow: 0 8px 24px -8px rgba(13, 59, 38, 0.12);
+}
+
+.tk-hero-gradient {
+  background: linear-gradient(135deg, #072216 0%, #0D3B26 48%, #14532D 100%);
+}
